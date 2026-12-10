@@ -156,9 +156,19 @@ public class CompletionCard : MonoBehaviour
         showRect.anchoredPosition = new Vector2(0f, BottomMargin);
         showButton.gameObject.SetActive(false);
 
-        replayButton.onClick.AddListener(() => replayAction?.Invoke());
-        primaryButton.onClick.AddListener(() => primaryAction?.Invoke());
+        replayButton.onClick.AddListener(OnReplayClicked);
+        primaryButton.onClick.AddListener(OnPrimaryClicked);
         hideButton.onClick.AddListener(() => SetCollapsed(true));
         showButton.onClick.AddListener(() => SetCollapsed(false));
+    }
+
+    private void OnReplayClicked()
+    {
+        if (replayAction != null) replayAction();
+    }
+
+    private void OnPrimaryClicked()
+    {
+        if (primaryAction != null) primaryAction();
     }
 }

@@ -102,7 +102,7 @@ public class JourneyMap : MonoBehaviour
         }
 
         Button back = UiFactory.CreateButton(column, "Journey Back Button", "Back", new Vector2(0.3f, 0.03f), new Vector2(0.7f, 0.11f), TimeTravellerPalette.CutStone);
-        back.onClick.AddListener(() => BackPressed?.Invoke());
+        back.onClick.AddListener(OnBackClicked);
     }
 
     private void BuildStop(int index, float bottom, float top)
@@ -116,7 +116,7 @@ public class JourneyMap : MonoBehaviour
         stopNodes[index] = node;
 
         Button card = UiFactory.CreateButton(column, "Stop Card " + level, "", new Vector2(0.16f, bottom), new Vector2(1f, top), new Color32(58, 48, 39, 255));
-        card.onClick.AddListener(() => LevelChosen?.Invoke(level));
+        card.onClick.AddListener(() => ChooseLevel(level)); // each card remembers its own level number
         stopButtons[index] = card;
 
         TMP_Text era = UiFactory.CreateText(card.transform, "Era", "LEVEL " + level + "  •  " + info.Era.ToUpper(), new Vector2(0.06f, 0.68f), new Vector2(0.96f, 0.92f), 18f, TextAlignmentOptions.MidlineLeft);
@@ -124,5 +124,15 @@ public class JourneyMap : MonoBehaviour
         UiFactory.CreateText(card.transform, "Name", info.Name, new Vector2(0.06f, 0.36f), new Vector2(0.96f, 0.68f), 30f, TextAlignmentOptions.MidlineLeft);
         stopStatus[index] = UiFactory.CreateText(card.transform, "Status", "", new Vector2(0.06f, 0.08f), new Vector2(0.96f, 0.34f), 17f, TextAlignmentOptions.MidlineLeft);
         stopStatus[index].fontStyle = FontStyles.Normal;
+    }
+
+    private void OnBackClicked()
+    {
+        if (BackPressed != null) BackPressed();
+    }
+
+    private void ChooseLevel(int level)
+    {
+        if (LevelChosen != null) LevelChosen(level);
     }
 }

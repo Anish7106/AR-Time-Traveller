@@ -77,7 +77,7 @@ public class PieceCarrier : MonoBehaviour
         }
 
         Structure.CarriedPieceIndex = index;
-        PiecePickedUp?.Invoke(index);
+        if (PiecePickedUp != null) PiecePickedUp(index);
     }
 
     /// <summary>Finds the stone under the finger. Small stones are easy to miss, so a near-miss on screen also counts.</summary>

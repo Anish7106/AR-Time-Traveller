@@ -90,7 +90,7 @@ public class RoomScanner : MonoBehaviour
         titleText.text = "DIG SITE READY";
         bodyText.text = "Tap the floor where the ruins should be. A time portal will open between you and that spot.";
         continueButton.gameObject.SetActive(false);
-        ScanFinished?.Invoke();
+        if (ScanFinished != null) ScanFinished();
     }
 
     private void BuildPanel()

@@ -105,7 +105,7 @@ public class TitleScreen : MonoBehaviour
         playLabel.color = TimeTravellerPalette.DoorShadow;
         playLabel.outlineWidth = 0f;
         playLabel.characterSpacing = 8f;
-        play.onClick.AddListener(() => PlayPressed?.Invoke());
+        play.onClick.AddListener(OnPlayClicked);
 
         Button howTo = UiFactory.CreateButton(titlePage.transform, "How To Play Button", "How to Play", new Vector2(0.15f, 0.14f), new Vector2(0.49f, 0.22f), TimeTravellerPalette.CutStone);
         howTo.onClick.AddListener(() => ShowInfo("HOW TO PLAY", HowToPlayText));
@@ -125,5 +125,10 @@ public class TitleScreen : MonoBehaviour
         back.onClick.AddListener(() => ShowPage(titlePage));
 
         ShowPage(titlePage);
+    }
+
+    private void OnPlayClicked()
+    {
+        if (PlayPressed != null) PlayPressed();
     }
 }

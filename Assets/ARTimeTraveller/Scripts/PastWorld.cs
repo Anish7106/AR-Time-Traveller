@@ -149,7 +149,7 @@ public class PastWorld : MonoBehaviour
         pyramid.transform.SetParent(scenery.transform, false);
         pyramid.transform.localPosition = new Vector3(x, 0f, z);
         pyramid.transform.localScale = new Vector3(baseSize, height, baseSize);
-        Mesh mesh = RestorationReveal.CreatePyramidMesh();
+        Mesh mesh = EraDecoration.CreatePyramidMesh();
         createdAssets.Add(mesh);
         pyramid.GetComponent<MeshFilter>().sharedMesh = mesh;
         pyramid.GetComponent<MeshRenderer>().sharedMaterial = sand;

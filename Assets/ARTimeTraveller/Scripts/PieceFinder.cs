@@ -90,11 +90,9 @@ public class PieceFinder : MonoBehaviour
         NearestStoneDistance = nearest >= 0 ? nearestDistance : -1f;
 
         // While carrying, point to that stone's gap; otherwise point to the nearest stone.
-        Vector3? target = null;
-        if (carrier != null && carrier.IsCarrying) target = structure.targetSlots[carrier.CarriedIndex].position;
-        else if (nearest >= 0) target = structure.repairPieces[nearest].position;
-
-        UpdateArrow(arCamera, target);
+        if (carrier.IsCarrying) UpdateArrow(arCamera, structure.targetSlots[carrier.CarriedIndex].position);
+        else if (nearest >= 0) UpdateArrow(arCamera, structure.repairPieces[nearest].position);
+        else arrow.gameObject.SetActive(false);
 
         if (carrier != null && !carrier.IsCarrying && nearest >= 0)
             UpdatePing(nearestDistance);
@@ -135,11 +133,9 @@ public class PieceFinder : MonoBehaviour
     }
 
     /// <summary>Shows an arrow at the screen edge when the target is outside the camera view.</summary>
-    private void UpdateArrow(Camera arCamera, Vector3? target)
+    private void UpdateArrow(Camera arCamera, Vector3 target)
     {
-        if (target == null) { arrow.gameObject.SetActive(false); return; }
-
-        Vector3 viewport = arCamera.WorldToViewportPoint(target.Value);
+        Vector3 viewport = arCamera.WorldToViewportPoint(target);
         bool onScreen = viewport.z > 0f && viewport.x > 0.08f && viewport.x < 0.92f && viewport.y > 0.1f && viewport.y < 0.85f;
         arrow.gameObject.SetActive(!onScreen);
         if (onScreen) return;
@@ -158,7 +154,7 @@ public class PieceFinder : MonoBehaviour
         arrow.anchoredPosition = direction * Mathf.Min(scaleX, scaleY);
         arrowRotator.localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90f);
 
-        Vector3 offset = target.Value - arCamera.transform.position;
+        Vector3 offset = target - arCamera.transform.position;
         offset.y = 0f;
         arrowDistanceText.text = offset.magnitude.ToString("0.0") + " m";
     }

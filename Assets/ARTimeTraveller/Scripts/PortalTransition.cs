@@ -15,7 +15,9 @@ public class PortalTransition : MonoBehaviour
     private RectTransform promptPanel;
     private TMP_Text promptBody;
     private Button enterButton;
-    private Action enterAction;
+
+    /// <summary>The player tapped Enter Portal.</summary>
+    public event Action EnterPressed;
     private Image flash;
     private Image eraTint;
 
@@ -27,9 +29,8 @@ public class PortalTransition : MonoBehaviour
         return transition;
     }
 
-    public void ShowPrompt(LandmarkInfo info, Action onEnter)
+    public void ShowPrompt(LandmarkInfo info)
     {
-        enterAction = onEnter;
         promptBody.text = "Walk through the glowing doorway to travel to " + info.Era + ".";
         promptPanel.gameObject.SetActive(true);
         transform.SetAsLastSibling();
@@ -119,8 +120,13 @@ public class PortalTransition : MonoBehaviour
         TMP_Text label = enterButton.GetComponentInChildren<TMP_Text>();
         label.color = TimeTravellerPalette.DoorShadow;
         label.outlineWidth = 0f;
-        enterButton.onClick.AddListener(() => enterAction?.Invoke());
+        enterButton.onClick.AddListener(OnEnterClicked);
 
         promptPanel.gameObject.SetActive(false);
+    }
+
+    private void OnEnterClicked()
+    {
+        if (EnterPressed != null) EnterPressed();
     }
 }

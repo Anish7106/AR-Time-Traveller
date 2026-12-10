@@ -50,7 +50,7 @@ public class TimePortal : MonoBehaviour
     {
         if (hasEntered) return;
         hasEntered = true;
-        Entered?.Invoke();
+        if (Entered != null) Entered();
         StopAllCoroutines();
         StartCoroutine(CloseRoutine());
     }

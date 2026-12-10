@@ -90,8 +90,8 @@ public class GameMenu : MonoBehaviour
 
         AddMenuButton(box.rectTransform, 0, "Resume", TimeTravellerPalette.RepairGold, Close);
         soundButton = AddMenuButton(box.rectTransform, 1, "Sound: On", TimeTravellerPalette.CutStone, ToggleSound);
-        AddMenuButton(box.rectTransform, 2, "Restart Level", TimeTravellerPalette.CutStone, () => { Close(); RestartPressed?.Invoke(); });
-        AddMenuButton(box.rectTransform, 3, "Journey Map", TimeTravellerPalette.Turquoise, () => { Close(); JourneyMapPressed?.Invoke(); });
+        AddMenuButton(box.rectTransform, 2, "Restart Level", TimeTravellerPalette.CutStone, OnRestartClicked);
+        AddMenuButton(box.rectTransform, 3, "Journey Map", TimeTravellerPalette.Turquoise, OnJourneyMapClicked);
         panel.SetActive(false);
     }
 
@@ -107,5 +107,17 @@ public class GameMenu : MonoBehaviour
         }
         button.onClick.AddListener(onClick);
         return button;
+    }
+
+    private void OnRestartClicked()
+    {
+        Close();
+        if (RestartPressed != null) RestartPressed();
+    }
+
+    private void OnJourneyMapClicked()
+    {
+        Close();
+        if (JourneyMapPressed != null) JourneyMapPressed();
     }
 }

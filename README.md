@@ -61,7 +61,7 @@ All of the game's own files are in `Assets/ARTimeTraveller`:
 | Folder | Contents |
 |---|---|
 | `Scripts/` | All game code (see below) |
-| `Editor/` | `LandmarkBuilder` and `MeshKit`: an editor tool that builds the three landmark prefabs (menu **AR Time Traveller > Rebuild Landmarks**) |
+| `Editor/` | `LandmarkBuilder`, `LandmarkPrefab`, `TempleBuilder`, `ObeliskBuilder`, `RomanArchBuilder` and `MeshKit`: an editor tool that builds the three landmark prefabs (menu **AR Time Traveller > Rebuild Landmarks**) |
 | `Prefabs/` | The three landmarks: `RepairableTemple`, `RepairableObelisk`, `RepairableRomanGate` |
 | `Models/` | Meshes made by the landmark builder |
 | `Materials/`, `Textures/` | Stone materials, Poly Haven textures, hieroglyph pictures |
@@ -73,17 +73,19 @@ The other folders in `Assets` (`MobileARTemplateAssets`, `Samples`, `XR`, `XRI`,
 
 | Script | What it does |
 |---|---|
-| `RepairMissionController` | Runs the whole game: menus, levels, portal, stones, progress and the end card |
+| `RepairMissionController` | Runs the whole game: creates the screens and helpers, then starts, finishes and advances each level |
+| `MissionPanel` | The top panel during a level: instructions, progress bar, status line and the level banner |
+| `ARTemplateCleanup` | Hides the AR template's own menus and the dotted floor planes |
 | `RepairableStructure` | Tracks a landmark's five stones and fits each one into its glowing gap |
 | `RoomScanner` | Step 1: scans the floor before the ruins can be placed |
 | `PieceScatterer` | Step 2: buries the stones at random spots around the room |
 | `PieceFinder` | Guide arrow, light beams and distance hints towards buried stones |
 | `PieceCarrier` | Step 3: tap a stone to pick it up and carry it with the phone |
-| `TimePortal`, `PortalTransition`, `PastWorld` | The walk-through portal, the time-travel screen effects and the scenery of each era |
-| `RestorationReveal`, `CompletionCard` | The restoration animation and the history card |
+| `TimeTravel`, `TimePortal`, `PortalTransition`, `PastWorld` | The journey to each landmark, the walk-through portal, the time-travel screen effects and the scenery of each era |
+| `RestorationReveal`, `EraDecoration`, `CompletionCard` | The restoration animation, the gold era decoration and the history card |
 | `TitleScreen`, `JourneyMap`, `GameMenu` | Title screen, level select (with saved progress), in-game menu |
 | `GameSounds`, `Haptics` | Sound effects generated in code, phone vibration |
-| `LandmarkInfo`, `UiFactory`, `MaterialTools`, `TimeTravellerPalette` | Shared data, UI helpers and colours |
+| `LandmarkInfo`, `UiFactory`, `MaterialTools`, `TimeTravellerPalette`, `Easing` | Shared data, UI helpers, colours and the pop-in animation curve |
 
 ## Credits
 
