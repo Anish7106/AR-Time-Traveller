@@ -1,0 +1,48 @@
+# Unity: folders Unity regenerates (never upload these, Library alone is several GB)
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+/.utmp/
+
+# Build output (the APK is large; attach it to a GitHub Release instead)
+/[Bb]uild/
+/[Bb]uilds/
+*.apk
+*.aab
+*_BurstDebugInformation_DoNotShip/
+*_BackUpThisFolder_ButDontShipItWithYourGame/
+
+# IDE files Unity/Visual Studio create automatically
+.vs/
+.vscode/
+.idea/
+*.csproj
+*.sln
+*.slnx
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Unity crash and asset-store leftovers
+sysinfo.txt
+crashlytics-build.properties
+*.unitypackage
+/[Aa]ssets/[Aa]ssetStoreTools*
+/[Aa]ssets/[Ss]treamingAssets/aa.meta
+/[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini

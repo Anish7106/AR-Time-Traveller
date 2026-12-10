@@ -1,0 +1,10 @@
+Stone textures from Poly Haven (https://polyhaven.com), license CC0 (free to use, no attribution required).
+Maps used: 1K colour (diffuse), OpenGL/DirectX normal and ambient occlusion JPGs.
+
+Temple blocks and obelisk plinth: Sandstone Blocks 08 - https://polyhaven.com/a/sandstone_blocks_08
+Obelisk and pedestal:             Sandstone Blocks 04 - https://polyhaven.com/a/sandstone_blocks_04
+Roman arch:                       Marble 01           - https://polyhaven.com/a/marble_01
+Roman columns:                    Beige Wall 001      - https://polyhaven.com/a/beige_wall_001
+Cracked loose stones and rubble:  Rock Boulder Cracked - https://polyhaven.com/a/rock_boulder_cracked
+
+The hieroglyph pictures in Textures/Hieroglyphs were drawn by the team (generated with a script on top of Sandstone Blocks 04).
