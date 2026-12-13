@@ -45,6 +45,17 @@ Progress is saved on the phone, so restored landmarks unlock the next stop on th
 - AR Foundation 6.5 and Google ARCore
 - Tested on a Samsung Galaxy S23 Ultra (Android)
 
+## Installing the app (APK)
+
+The ready-built app is in this repository: [`APK/ARTimeTraveller.apk`](APK/ARTimeTraveller.apk) (about 50 MB).
+
+1. Use an Android phone that supports Google ARCore ([list of supported devices](https://developers.google.com/ar/devices)). Google Play Services for AR is installed automatically if it is missing.
+2. Download `ARTimeTraveller.apk` from the `APK` folder onto the phone (or copy it over with a USB cable).
+3. Open the file and allow **Install unknown apps** for your browser or file manager when Android asks.
+4. Open **AR Time Traveller**, allow camera access, and press **Play**. Play in a room with some open floor space and good light.
+
+With a phone connected over USB and USB debugging on, you can also install it from a computer with `adb install APK/ARTimeTraveller.apk`.
+
 ## Running the project
 
 1. Install **Unity 6000.5.8f1** with **Android Build Support** (from Unity Hub).

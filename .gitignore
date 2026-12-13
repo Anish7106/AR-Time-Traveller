@@ -46,3 +46,6 @@ crashlytics-build.properties
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Except the finished app, so it can be downloaded straight from the repo
+!/APK/*.apk
